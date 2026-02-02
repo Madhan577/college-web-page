@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KAMARAJ COLLEGE - FACE PREP CAMPUS</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        .navbar {
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            padding: 10px 30px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        .logo-text {
+            color: #fff;
+            font-size: 1.5em;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1em;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .nav-links a:hover {
+            background: #007bff;
+        }
+        .container {
+            background: rgba(255,255,255,0.85);
+            margin: 40px auto;
+            max-width: 900px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #007bff;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .courses-list {
+            list-style: disc;
+            margin-left: 20px;
+        }
+        .contact-info {
+            line-height: 1.7;
+        }
+        /* Hide all pages except active */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+    </style>
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(function(sec) {
+                sec.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+        window.onload = function() {
+            showPage('home');
+            document.querySelectorAll('.nav-links a').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    var target = this.getAttribute('data-target');
+                    if (target) {
+                        e.preventDefault();
+                        showPage(target);
+                    }
+                });
+            });
+        };
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="kamaraj college logo.jpg" alt="KAMARAJ COLLEGE Logo">
+             <img src="face prep logo.png" alt="FACE PREP CAMPUS Logo">
+            <span class="logo-text">KAMARAJ COLLEGE<br><small>FACE PREP CAMPUS</small></span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" data-target="home">Home</a>
+            <a href="#about" data-target="about">About</a>
+            <a href="#courses" data-target="courses">Courses</a>
+            <a href="#contact" data-target="contact">Contact</a>
+            <a href="#gallery" data-target="gallery">Gallery</a>
+            <a href="#faculty" data-target="faculty">Faculty</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="page-section" id="home">
+            <h1>Welcome to KAMARAJ COLLEGE</h1>
+            <div class="subtitle">FACE PREP CAMPUS, THOOTHUKUDI</div>
+        </div>
+        <div class="page-section" id="about">
+            <h2>About Us</h2>
+            <p>
+                KAMARAJ COLLEGE, located in the vibrant city of Thoothukudi, is dedicated to providing quality education and holistic development. Our FACE PREP CAMPUS focuses on preparing students for successful careers through innovative teaching and hands-on learning experiences.
+            </p>
+        </div>
+        <div class="page-section" id="courses">
+            <h2>Courses Offered</h2>
+            <ul class="courses-list">
+                <li>BCA - AI&ML</li>
+                <li>B.com</li>
+                <li>BBA</li>
+                <li>Bsc AI</li>
+            </ul>
+        </div>
+        <div class="page-section" id="contact">
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <strong>Address:</strong> KAMARAJ COLLEGE, FACE PREP CAMPUS, Thoothukudi, Tamil Nadu<br>
+                <strong>Email:</strong> info@kamarajcollege.edu.in<br>
+                <strong>Phone:</strong> +91-12345-67890
+            </div>
+        </div>
+        <div class="page-section" id="gallery">
+            <h2>Gallery</h2>
+            <p>Photos from campus events and activities will be displayed here.</p>
+            <img src="gallery1.jpg" alt="Event 1" style="width:180px; margin:10px;">
+            <img src="gallery2.jpg" alt="Event 2" style="width:180px; margin:10px;">
+        </div>
+        <div class="page-section" id="faculty">
+            <h2>Faculty</h2>
+            <ul>
+                <li>Mr.Dunomine Jeyaraj Sir , campus Manager</li>
+                <li>Mr.Arun Sir , Technical</li>
+                <li>Miss.Aparna , Technical</li>
+                <li>Miss.Saral , Technical</li>
+                <li>Miss.Vedha , English</li>
+                <li>Mr.Venkatesh , English</li>
+                <li>Mr.Gowri , Tamil</li>
+                <li>Mrs.Rashmita , Maths</li>
+                <li>Miss.Bhavani , Accounts</li>
+                <li>Miss.Jane , Accounts</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
